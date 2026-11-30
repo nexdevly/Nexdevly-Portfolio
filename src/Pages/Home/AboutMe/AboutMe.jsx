@@ -1,232 +1,199 @@
-/* eslint-disable react/no-unescaped-entities */
-import SectionTitle from "../../../Components/SectionTitle/SectionTitle";
-import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
-import { FaDownload, FaUser, FaUserGraduate, FaUsers } from "react-icons/fa";
 import { useState } from "react";
-import { FaUserSecret } from "react-icons/fa";
-import Button from "../../../Components/Button/Button";
-import { MdMailLock } from "react-icons/md";
+import {
+  FiCheck,
+  FiCopy,
+  FiDownload,
+  FiLayers,
+  FiMail,
+  FiUser,
+  FiBriefcase,
+} from "react-icons/fi";
+import { FaGraduationCap } from "react-icons/fa6";
+import SectionTitle from "../../../Components/SectionTitle/SectionTitle";
 import ExperienceCard from "../../../Components/ExperienceCard";
 import EducationCard from "../../../Components/EducationCard/EducationCard";
 import Reference from "../../../Components/Reference/Reference";
+import { PROFILE } from "../../../data/portfolioData";
+import { handleCardSpotlight } from "../../../utils/spotlight";
+
+const TABS = [
+  { id: 0, label: "Identity & Bio", icon: <FiUser /> },
+  { id: 1, label: "Experience", icon: <FiBriefcase /> },
+  { id: 2, label: "Education", icon: <FaGraduationCap /> },
+  { id: 3, label: "Agency Pulse", icon: <FiLayers /> },
+];
 
 const AboutMe = () => {
   const [selectedTab, setSelectedTab] = useState(0);
-  const handleEmailClick = () => {
-    window.location.href = "mailto:rakibulhasanraza@gmail.com";
+  const [copiedField, setCopiedField] = useState("");
+
+  const copyValue = (key, value) => {
+    navigator.clipboard?.writeText(value);
+    setCopiedField(key);
+    setTimeout(() => setCopiedField(""), 1800);
   };
+
   return (
-    <div className="container mx-auto">
-      <SectionTitle
-        subHeading={"My"}
-        animateSubHeading={"Resume"}
-        heading={"Some basic information about myself"}
-      ></SectionTitle>
-      <div className="text-center py-4">
-        <Tabs>
-          <TabList>
-            <div className=" grid grid-cols-2 md:grid-cols-4 md:max-w-3xl px-2 md:px-4 gap-8 mx-auto">
-              <Tab>
-                <div
-                  onClick={() => setSelectedTab(0)} // Set the selected tab index when clicked
-                  className={`rounded-lg text-center ${
-                    selectedTab === 0
-                      ? "bg-orange text-white"
-                      : "text-slate-400"
-                  }`}
-                  style={{ boxShadow: "0px 30px 70px 0px rgba(0,0,0,0.2)" }}
-                >
-                  <h3 className=" font-medium tracking-wide text-base p-10 text-center">
-                    <span className="flex justify-center items-center py-1 text-2xl">
-                      <FaUser />
-                    </span>{" "}
-                    About Me
-                  </h3>
-                </div>
-              </Tab>
-              <Tab>
-                <div
-                  onClick={() => setSelectedTab(1)} // Set the selected tab index when clicked
-                  className={`rounded-lg text-center ${
-                    selectedTab === 1
-                      ? "bg-orange text-white"
-                      : "text-slate-400"
-                  }`}
-                  style={{ boxShadow: "0px 30px 70px 0px rgba(0,0,0,0.2)" }}
-                >
-                  <h3 className=" font-medium tracking-wide text-base p-10 text-center">
-                    <span className="flex justify-center items-center py-1 text-2xl">
-                      <FaUserSecret />
-                    </span>{" "}
-                    Experience
-                  </h3>
-                </div>
-              </Tab>
-              <Tab>
-                <div
-                  onClick={() => setSelectedTab(2)} // Set the selected tab index when clicked
-                  className={`rounded-lg text-center ${
-                    selectedTab === 2
-                      ? "bg-orange text-white"
-                      : "text-slate-400"
-                  }`}
-                  style={{ boxShadow: "0px 30px 70px 0px rgba(0,0,0,0.2)" }}
-                >
-                  <h3 className=" font-medium tracking-wide text-base p-10 text-center">
-                    <span className="flex justify-center items-center py-1 text-2xl">
-                      <FaUserGraduate />
-                    </span>{" "}
-                    Education
-                  </h3>
-                </div>
-              </Tab>
-              <Tab>
-                <div
-                  onClick={() => setSelectedTab(3)} // Set the selected tab index when clicked
-                  className={`rounded-lg text-center ${
-                    selectedTab === 3
-                      ? "bg-orange text-white"
-                      : "text-slate-400"
-                  }`}
-                  style={{ boxShadow: "0px 30px 70px 0px rgba(0,0,0,0.2)" }}
-                >
-                  <h3 className=" font-medium tracking-wide text-base p-10 text-center">
-                    <span className="flex justify-center items-center py-1 text-2xl">
-                      <FaUsers />
-                    </span>{" "}
-                    Reference
-                  </h3>
-                </div>
-              </Tab>
-            </div>
-          </TabList>
+    <section id="about" className="py-16 lg:py-24">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionTitle
+          code="01"
+          subHeading="Identity"
+          animateSubHeading="Dossier"
+          heading="The mind & engineering craft behind the Optic Interface"
+        />
 
-          <TabPanel>
-            <div>
-              <div className="hero py-8">
-                <div className="hero-content flex flex-col-reverse lg:flex-row gap-12 justify-center items-center lg:items-start">
-                  <div className="lg:w-1/2">
-                    <h1 className="text-4xl text-gray font-semibold text-center lg:text-start ">
-                      I'm Md. Rakibul Hasan Raza
-                    </h1>
-                    <p className="py-3 md:py-6 sm:text-center md:text-start text-slate-500 tracking-wide">
-                      I am an aspiring Front-End Developer with a solid
-                      foundation in HTML, CSS, and JavaScript. Through academic
-                      training and hands-on projects, I've cultivated the skills
-                      to create visually appealing and user-friendly websites.
-                      Eager to apply my knowledge in a professional setting, I
-                      bring a fresh perspective and a commitment to staying
-                      current with industry trends. I am excited about the
-                      opportunity to contribute to innovative projects and
-                      further develop my skills in a collaborative team
-                      environment.
+        {/* Interactive Tab Selector */}
+        <div className="grid grid-cols-2 md:grid-cols-4 max-w-3xl mx-auto gap-3 sm:gap-4 mb-10">
+          {TABS.map((tab) => {
+            const active = selectedTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setSelectedTab(tab.id)}
+                className={`rounded-2xl p-4 sm:p-5 border text-center transition-all flex flex-col items-center justify-center gap-2 ${
+                  active
+                    ? "bg-orange text-white border-orange shadow-lg"
+                    : "bg-white/[0.03] border-white/10 text-slate-300 hover:border-orange/50 hover:text-white"
+                }`}
+              >
+                <span className="text-xl">{tab.icon}</span>
+                <span className="font-display font-semibold text-sm">
+                  {tab.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Panel */}
+        {selectedTab === 0 && (
+          <div
+            onMouseMove={handleCardSpotlight}
+            className="optic-card rounded-3xl p-6 sm:p-10"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 space-y-6">
+                <div>
+                  <span className="font-mono text-xs uppercase tracking-widest text-orange">
+                    {PROFILE.roleBadge}
+                  </span>
+                  <h3 className="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+                    I&apos;m {PROFILE.name}
+                  </h3>
+                </div>
+
+                <p className="text-slate-300 leading-relaxed text-base">
+                  {PROFILE.bio}
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                    <p className="font-mono text-[11px] uppercase text-slate-400">
+                      Agency &amp; Role
                     </p>
-                    <div className="flex flex-col md:flex-row justify-center items-center md:justify-between pt-6">
-                      <div className="sm:text-start md:text-start lin">
-                        <h3 className="text-slate-800 font-medium text-lg pb-4">
-                          Birthday:{" "}
-                          <span className="text-slate-500">
-                            {" "}
-                            23 December 2002
-                          </span>
-                        </h3>
-                        <h3 className="text-slate-800 font-medium text-lg">
-                          Phone:{" "}
-                          <span className="text-slate-500">
-                            (+880) 1797277740
-                          </span>
-                        </h3>
-                      </div>
-                      <div className="text-center md:text-start pt-3 md:pt-0">
-                        <h3 className="text-slate-800 font-medium text-lg pb-4">
-                          Lives In:{" "}
-                          <span className="text-slate-500">
-                            Gazipur, Dhaka, Bangladesh
-                          </span>
-                        </h3>
-                        <h3 className="text-slate-800 font-medium text-lg">
-                          Linkedin:{" "}
-                          <span className="text-blue-400">
-                            <a
-                              rel="noreferrer"
-                              href="https://www.linkedin.com/in/md-rakibul-hasan-raza-76a2a2260/"
-                              target="_blank"
-                            >
-                              /ahmedraza_069
-                            </a>
-                          </span>
-                        </h3>
-                      </div>
-                    </div>
-
-                    <h3 className="text-slate-800 text-center lg:text-start pt-4 font-medium text-lg">
-                      Github:{" "}
-                      <span className="text-blue-400">
-                        <a
-                          rel="noreferrer"
-                          href="https://github.com/ahmedraza069"
-                          target="_blank"
-                        >
-                          https://github.com/ahmedraza069
-                        </a>
-                      </span>
-                    </h3>
-
-                    <h3 className="text-slate-800 font-medium text-lg  text-center lg:text-start pt-4">
-                      Website:{" "}
-                      <span className="text-slate-500">
-                        <a
-                          rel="noreferrer"
-                          href="https://github.com/ahmedraza069"
-                          target="_blank"
-                        >
-                          www.rakibulhasanraza.com
-                        </a>
-                      </span>
-                    </h3>
-                    <div className="flex justify-center items-center md:justify-start gap-5 pt-8 md:pt-10 lg:pt-12">
-                      <Button
-                        btnText={"download cv"}
-                        btnIcon={<FaDownload />}
-                        downloadLink="https://drive.google.com/file/d/1YciAK1DYBvrYXJf5Ium_0v9JQVNo3VMi/view?usp=sharing"
-                      />
-                      <Button
-                        btnText={"CONTACT ME"}
-                        btnIcon={<MdMailLock />}
-                        onClick={handleEmailClick}
-                      >
-                        <div></div>
-                      </Button>
-                    </div>
+                    <p className="text-sm font-semibold text-white mt-1">
+                      Executive @ {PROFILE.company}
+                    </p>
                   </div>
-                  <div className="lg:w-1/2">
+
+                  <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                    <p className="font-mono text-[11px] uppercase text-slate-400">
+                      Location
+                    </p>
+                    <p className="text-sm font-semibold text-white mt-1">
+                      {PROFILE.location}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => copyValue("email", PROFILE.email)}
+                    className="p-4 rounded-xl bg-white/[0.03] border border-white/10 hover:border-orange/60 text-left transition flex items-center justify-between gap-2"
+                  >
+                    <div className="min-w-0">
+                      <p className="font-mono text-[11px] uppercase text-slate-400">
+                        Email (Click to Copy)
+                      </p>
+                      <p className="text-sm font-semibold text-white mt-1 truncate">
+                        {PROFILE.email}
+                      </p>
+                    </div>
+                    {copiedField === "email" ? (
+                      <FiCheck className="text-emerald-400 shrink-0" />
+                    ) : (
+                      <FiCopy className="text-slate-400 shrink-0" />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => copyValue("phone", PROFILE.phone)}
+                    className="p-4 rounded-xl bg-white/[0.03] border border-white/10 hover:border-orange/60 text-left transition flex items-center justify-between gap-2"
+                  >
+                    <div>
+                      <p className="font-mono text-[11px] uppercase text-slate-400">
+                        Phone (Click to Copy)
+                      </p>
+                      <p className="text-sm font-semibold text-white mt-1">
+                        {PROFILE.phone}
+                      </p>
+                    </div>
+                    {copiedField === "phone" ? (
+                      <FiCheck className="text-emerald-400 shrink-0" />
+                    ) : (
+                      <FiCopy className="text-slate-400 shrink-0" />
+                    )}
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap gap-4 pt-2">
+                  <a
+                    href={PROFILE.cvUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-orange text-white font-semibold text-sm hover:brightness-110 transition"
+                  >
+                    <FiDownload />
+                    <span>Download CV</span>
+                  </a>
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/[0.05] border border-white/15 hover:border-orange text-white font-semibold text-sm transition"
+                  >
+                    <FiMail className="text-orange" />
+                    <span>Direct Email</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-[#090D16] p-3">
+                  <div className="relative rounded-xl overflow-hidden aspect-[4/4.5]">
                     <img
-                      src="https://i.ibb.co/CBvKGjB/about.png"
-                      className=" rounded-lg w-full"
+                      src={PROFILE.aboutPortraitUrl}
+                      alt={PROFILE.name}
+                      className="w-full h-full object-cover object-top"
                     />
+                    <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-orange/20 to-transparent animate-scan-beam pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#06070B] via-transparent to-transparent" />
+                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono text-slate-200 bg-[#06070B]/80 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/10">
+                      <span>@{PROFILE.handle}</span>
+                      <span className="text-orange">B.Sc. in CSE</span>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </TabPanel>
-          <TabPanel>
-            <div className="py-12">
-              <ExperienceCard></ExperienceCard>
-            </div>
-          </TabPanel>
-          <TabPanel>
-            <div className="py-12">
-              <EducationCard></EducationCard>
-            </div>
-          </TabPanel>
-          <TabPanel>
-            <div className="py-12">
-              <Reference></Reference>
-            </div>
-          </TabPanel>
-        </Tabs>
+          </div>
+        )}
+
+        {selectedTab === 1 && <ExperienceCard />}
+        {selectedTab === 2 && <EducationCard />}
+        {selectedTab === 3 && <Reference />}
       </div>
-    </div>
+    </section>
   );
 };
 

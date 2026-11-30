@@ -1,13 +1,231 @@
-import PageBanner from "../../Components/PageBanner/PageBanner";
-import ResumePage from "../../Components/ResumePage/ResumePage";
+import { Helmet } from "react-helmet-async";
+import { FiArrowUpRight } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import PillButton from "../../Components/PillButton";
+import {
+  AGENCY_DELIVERIES,
+  EDUCATION,
+  EXPERIENCE,
+  PROFILE,
+  SKILLS_LIST,
+} from "../../data/portfolioData";
 
 const Resume = () => {
-    return (
-        <div>
-            <PageBanner bannerTitle={'My Resume'} page={'Resume'}></PageBanner>
-            <ResumePage></ResumePage>
+  return (
+    <div>
+      <Helmet>
+        <title>About NexDevly | Design • Develop • Grow</title>
+      </Helmet>
+
+      {/* Editorial Bio Hero */}
+      <section className="pt-12 pb-20 lg:pt-16">
+        <div className="editorial-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-7">
+              <span className="eyebrow-tag mb-5">About NexDevly</span>
+              <h1 className="headline-display text-[clamp(2.8rem,6.4vw,5.8rem)]">
+                Built on <span className="serif-italic">craft,</span>
+                <br />
+                speed &amp; clean code.
+              </h1>
+              <p className="mt-6 text-base sm:text-lg text-[var(--text-muted)] max-w-2xl leading-relaxed">
+                {PROFILE.bio}
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-4">
+                <PillButton href={PROFILE.cvUrl} target="_blank">
+                  Agency &amp; Founder Profile
+                </PillButton>
+                <PillButton
+                  href={PROFILE.whatsappUrl}
+                  target="_blank"
+                  variant="secondary"
+                >
+                  Chat on WhatsApp
+                </PillButton>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="rounded-[32px] p-[9px] border border-white/[0.11] bg-white/[0.02] backdrop-blur-md w-full max-w-[390px]">
+                <div
+                  data-cursor="view"
+                  className="relative rounded-[24px] border border-white/[0.08] overflow-hidden h-[430px]"
+                >
+                  <img
+                    src={PROFILE.aboutPortraitUrl}
+                    alt={`${PROFILE.founder} — ${PROFILE.company}`}
+                    className="w-full h-full object-cover object-[center_20%]"
+                  />
+                  <div
+                    className="absolute inset-0 p-6 flex flex-col justify-end"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, transparent 50%, rgba(5,7,14,0.94) 100%)",
+                    }}
+                  >
+                    <span className="text-[11px] uppercase tracking-[0.12em] text-[var(--accent)]">
+                      {PROFILE.company} • Founder
+                    </span>
+                    <p className="font-sans text-xl font-semibold text-[var(--text-primary)]">
+                      {PROFILE.founder}
+                    </p>
+                    <p className="text-xs text-[var(--text-muted)]">
+                      {PROFILE.location}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-    );
+      </section>
+
+      {/* Experience */}
+      <section className="py-[var(--space-section)] border-t hairline">
+        <div className="editorial-container">
+          <span className="eyebrow-tag mb-4">Track Record</span>
+          <h2 className="headline-display text-[clamp(2.2rem,4.4vw,3.8rem)] mb-12">
+            Where we&apos;ve <span className="serif-italic">shipped.</span>
+          </h2>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {EXPERIENCE.map((exp) => (
+              <div
+                key={exp.id}
+                className="rounded-[28px] p-[9px] border border-white/[0.11] bg-white/[0.02] backdrop-blur-md"
+              >
+                <div className="noir-card !rounded-[20px] !outline-none p-8 flex flex-col justify-between h-full">
+                  <div>
+                    <div className="flex items-center justify-between text-xs font-mono text-[var(--accent)] mb-4">
+                      <span>{exp.id}</span>
+                      <span>{exp.period}</span>
+                    </div>
+                    <h3 className="font-display text-2xl font-semibold text-[var(--text-primary)]">
+                      {exp.role}
+                    </h3>
+                    <p className="mt-1 text-sm text-[var(--accent)] font-medium">
+                      {exp.company} • {exp.location}
+                    </p>
+                    <ul className="mt-5 space-y-2.5 text-sm text-[var(--text-muted)] leading-relaxed">
+                      {exp.highlights.map((h) => (
+                        <li key={h}>• {h}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-6 pt-5 border-t hairline flex flex-wrap gap-2">
+                    {exp.tags.map((t) => (
+                      <span
+                        key={t}
+                        className="px-3 py-1 rounded-full bg-white/[0.04] border hairline text-[11px] text-[var(--text-muted)]"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Education */}
+      <section className="py-[var(--space-section)] border-t hairline">
+        <div className="editorial-container">
+          <span className="eyebrow-tag mb-4">Education</span>
+          <h2 className="headline-display text-[clamp(2.2rem,4.4vw,3.8rem)] mb-12">
+            Academic <span className="serif-italic">foundation.</span>
+          </h2>
+
+          <div className="border-t hairline">
+            {EDUCATION.map((edu) => (
+              <div
+                key={edu.id}
+                className="py-7 border-b hairline grid grid-cols-1 lg:grid-cols-12 gap-4 items-center"
+              >
+                <div className="lg:col-span-1 font-mono text-xs text-[var(--accent)]">
+                  {edu.id}
+                </div>
+                <div className="lg:col-span-5 font-sans text-xl font-semibold text-[var(--text-primary)]">
+                  {edu.degree}
+                </div>
+                <div className="lg:col-span-3 text-sm text-[var(--text-primary)]/85">
+                  {edu.institution}
+                </div>
+                <div className="lg:col-span-3 text-sm text-[var(--text-muted)] lg:text-right">
+                  {edu.detail}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Tech Stack + Recent Agency Activity */}
+      <section className="py-[var(--space-section)] border-t hairline">
+        <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-5">
+            <span className="eyebrow-tag mb-4">Capabilities</span>
+            <h2 className="headline-display text-4xl mb-6">
+              Core <span className="serif-italic">stack.</span>
+            </h2>
+            <div className="flex flex-wrap gap-2.5">
+              {SKILLS_LIST.map((skill) => (
+                <span
+                  key={skill}
+                  className="px-4 py-2 rounded-full bg-white/[0.025] border hairline text-xs font-medium text-[var(--text-primary)]"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <span className="eyebrow-tag mb-3">Delivery Pulse</span>
+                <h2 className="headline-display text-4xl">
+                  120+ launches &amp; <span className="serif-italic">active.</span>
+                </h2>
+              </div>
+              <Link
+                to="/work"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-[var(--accent)]"
+              >
+                <span>View work</span>
+                <FiArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {AGENCY_DELIVERIES.map((item) => (
+                <Link
+                  key={item.name}
+                  to="/contact"
+                  className="rounded-[24px] p-[7px] border border-white/[0.11] bg-white/[0.02] backdrop-blur-md hover:border-[var(--accent)]/60 transition-colors group"
+                >
+                  <div className="noir-card !rounded-[17px] !outline-none p-5 flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-mono text-[var(--accent)]">
+                        {item.tech} • {item.metric}
+                      </p>
+                      <p className="font-sans font-semibold text-sm text-[var(--text-primary)] truncate mt-1 group-hover:text-[var(--accent)] transition-colors">
+                        {item.name}
+                      </p>
+                    </div>
+                    <FiArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] shrink-0" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 };
 
 export default Resume;

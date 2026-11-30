@@ -1,61 +1,57 @@
-
-import { SlBadge } from "react-icons/sl";
+import { FiBriefcase, FiMapPin } from "react-icons/fi";
+import { EXPERIENCE } from "../data/portfolioData";
+import { handleCardSpotlight } from "../utils/spotlight";
 
 const ExperienceCard = () => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div className="details rounded-md ">
-        <div className="flex justify-between ">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 text-left">
+      {EXPERIENCE.map((item) => (
+        <article
+          key={item.id}
+          onMouseMove={handleCardSpotlight}
+          className="optic-card rounded-2xl p-6 flex flex-col justify-between"
+        >
           <div>
-            <h2 className="text-7xl text-slate-50 font-bold pt-3 pl-3">
-              <SlBadge />
-            </h2>
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <span className="w-10 h-10 rounded-xl bg-orange/15 border border-orange/30 text-orange flex items-center justify-center">
+                <FiBriefcase className="w-5 h-5" />
+              </span>
+              <span className="font-mono text-xs px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-slate-300">
+                {item.period}
+              </span>
+            </div>
+
+            <h3 className="font-display text-xl font-bold text-white leading-snug">
+              {item.role}
+            </h3>
+            <p className="mt-1 text-sm font-semibold text-orange">{item.company}</p>
+            <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-400">
+              <FiMapPin className="w-3.5 h-3.5" />
+              {item.location}
+            </p>
+
+            <ul className="mt-5 space-y-2.5 text-sm text-slate-300 leading-relaxed">
+              {item.highlights.map((point) => (
+                <li key={point} className="flex items-start gap-2">
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-orange shrink-0" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="number flex justify-center items-center">
-            <h2 className="pl-4 pb-4">01</h2>
+
+          <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+            {item.tags.map((tag) => (
+              <span
+                key={tag}
+                className="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-mono text-slate-300"
+              >
+                {tag}
+              </span>
+            ))}
           </div>
-        </div>
-        <h2 className="text-6xl mb-[-8px] text-orange flex justify-center  font-bold">
-          <SlBadge />
-        </h2>
-        <h2 className="text-2xl text-center py-4 font-semibold card-text">
-          Frontend Developer
-        </h2>
-        <div className="px-6">
-          <p className="text-center card-details pb-10">
-            Developed and maintained responsive web interfaces, collaborated
-            with back-end developers to integrate front-end elements with
-            server-side logic. Conducted code reviews, offering constructive
-            feedback to enhance team collaboration and code quality
-          </p>
-        </div>
-      </div>
-      <div className="details rounded-md ">
-        <div className="flex justify-between ">
-          <div>
-            <h2 className="text-7xl text-slate-50 font-bold pt-3 pl-3">
-              <SlBadge />
-            </h2>
-          </div>
-          <div className="number flex justify-center items-center">
-            <h2 className="pl-4 pb-4">02</h2>
-          </div>
-        </div>
-        <h2 className="text-6xl mb-[-8px] text-orange flex justify-center  font-bold">
-          <SlBadge />
-        </h2>
-        <h2 className="text-2xl text-center py-4 font-semibold card-text">
-          Junior MERN Stack Developer
-        </h2>
-        <div className="px-6">
-          <p className="text-center card-details pb-10">
-            Collaborated on MERN stack projects, crafting responsive interfaces
-            with React.js, building RESTful APIs in Node.js and Express.js,
-            optimizing MongoDB, integrating third-party APIs, and contributing
-            to code reviews and daily stand-ups.
-          </p>
-        </div>
-      </div>
+        </article>
+      ))}
     </div>
   );
 };

@@ -1,65 +1,40 @@
 import { FaGraduationCap } from "react-icons/fa6";
+import { EDUCATION } from "../../data/portfolioData";
+import { handleCardSpotlight } from "../../utils/spotlight";
 
 const EducationCard = () => {
-    return (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="details rounded-md ">
-          <div className="flex justify-between ">
-            <div>
-              <h2 className="text-7xl text-slate-50 font-bold pt-3 pl-3">
-                <FaGraduationCap />
-              </h2>
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 text-left">
+      {EDUCATION.map((edu) => (
+        <article
+          key={edu.id}
+          onMouseMove={handleCardSpotlight}
+          className="optic-card rounded-2xl p-6 flex flex-col justify-between"
+        >
+          <div>
+            <div className="flex items-center justify-between mb-4">
+              <span className="w-11 h-11 rounded-xl bg-orange/15 border border-orange/30 text-orange flex items-center justify-center">
+                <FaGraduationCap className="w-5 h-5" />
+              </span>
+              <span className="font-mono text-xs text-slate-400">EDU // {edu.id}</span>
             </div>
-            <div className="number flex justify-center items-center">
-              <h2 className="pl-4 pb-4">01</h2>
-            </div>
+
+            <h3 className="font-display text-lg font-bold text-white leading-snug">
+              {edu.degree}
+            </h3>
+            <p className="mt-2 text-sm font-semibold text-orange">
+              {edu.institution}
+            </p>
+            <p className="mt-1 text-xs text-slate-400 break-all">{edu.location}</p>
           </div>
-          <h2 className="text-6xl mb-[-8px] text-orange flex justify-center  font-bold">
-            <FaGraduationCap />
-          </h2>
-          <h2 className="text-2xl text-center py-4 font-semibold card-text">
-          Bachelor of Science in Computer Science & Engineering (Running)
-          </h2>
-          <div className="px-6">
-            <p className="text-center font-bold card-details pb-2">
-            University Of South Asia
-            </p>
-            <p className="text-center  card-details pb-10">
-            Amin Bazar, Savar, Dhaka
-            </p>
+
+          <div className="mt-5 pt-4 border-t border-white/10">
+            <p className="text-sm text-slate-300">{edu.detail}</p>
           </div>
-        </div>
-        <div className="details rounded-md ">
-          <div className="flex justify-between ">
-            <div>
-              <h2 className="text-7xl text-slate-50 font-bold pt-3 pl-3">
-                <FaGraduationCap />
-              </h2>
-            </div>
-            <div className="number flex justify-center items-center">
-              <h2 className="pl-4 pb-4">02</h2>
-            </div>
-          </div>
-          <h2 className="text-6xl mb-[-8px] text-orange flex justify-center  font-bold">
-            <FaGraduationCap />
-          </h2>
-          <h2 className="text-2xl text-center py-4 font-semibold card-text">
-          Diploma in Computer Science Engineering
-          </h2>
-          <div className="px-6">
-            <p className="text-center font-bold card-details pb-2">
-            Kishoreganj Polytechnic Institute
-            </p>
-            <p className="text-center card-details pb-2">
-            Result : CGPA-3.61 out of 4.00
-            </p>
-            <p className="text-center card-details pb-10">
-            Kishoreganj, Dhaka, Bangladesh
-            </p>
-          </div>
-        </div>
-      </div>
-    );
+        </article>
+      ))}
+    </div>
+  );
 };
 
 export default EducationCard;

@@ -1,28 +1,31 @@
 import { Helmet } from "react-helmet-async";
-import AboutMe from "../AboutMe/AboutMe";
 import Banner from "../Banner/Banner";
-import CodingStruture from "../CodingStructure/CodingStruture";
+import StatementSection from "../StatementSection";
+import MarqueeBand from "../../../Components/MarqueeBand";
+import CapabilitiesSection from "../../../Components/CapabilitiesSection";
+import ProcessSection from "../../../Components/ProcessSection";
 import Portfolio from "../Portfolio/Portfolio";
-import Services from "../Services/Services";
-import Skills from "../Skills/Skills";
-import ContactInfo from "../../../Components/ContactInfo/ContactInfo";
-
+import ClientsSection from "../../../Components/ClientsSection";
+import FaqAccordion from "../../../Components/FaqAccordion";
+import CtaSection from "../../../Components/CtaSection";
 
 const Home = () => {
-    return (
-        <div>
-    <Helmet>
-        <title>My-Portfolio </title>
+  return (
+    <div>
+      <Helmet>
+        <title>NexDevly — Design • Develop • Grow | Web &amp; CMS Agency</title>
       </Helmet>
-            <Banner></Banner>
-            <AboutMe></AboutMe>
-            <Services></Services>
-            <CodingStruture></CodingStruture>
-            <Portfolio></Portfolio>
-            <Skills></Skills>
-            <ContactInfo></ContactInfo>
-        </div>
-    );
+      <Banner />
+      <StatementSection />
+      <MarqueeBand />
+      <CapabilitiesSection />
+      <ProcessSection />
+      <Portfolio />
+      <CtaSection />
+      <ClientsSection />
+      <FaqAccordion />
+    </div>
+  );
 };
 
 export default Home;
