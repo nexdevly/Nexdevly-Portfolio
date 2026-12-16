@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { FiArrowRight, FiArrowUpRight, FiPlay } from "react-icons/fi";
 import PillButton from "../../../Components/PillButton";
+import CountUpNumber from "../../../Components/CountUpNumber";
 import { PROFILE } from "../../../data/portfolioData";
 
 const STAT_SLIDES = [
@@ -39,11 +40,28 @@ const PLATFORM_LOGOS = [
   "NexDevly",
 ];
 
-const SparkleIcon = ({ className = "" }) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-    <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z" />
-  </svg>
-);
+const SparkleIcon = ({ className = "", gradient = false }) => {
+  const gradId = useId().replace(/:/g, "");
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill={gradient ? `url(#sparkle-${gradId})` : "currentColor"}
+      className={className}
+      aria-hidden="true"
+    >
+      {gradient && (
+        <defs>
+          <linearGradient id={`sparkle-${gradId}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#03AEF9" />
+            <stop offset="52%" stopColor="#2E04AB" />
+            <stop offset="100%" stopColor="#AD03FD" />
+          </linearGradient>
+        </defs>
+      )}
+      <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z" />
+    </svg>
+  );
+};
 
 const Banner = () => {
   const uid = useId().replace(/:/g, "");
@@ -227,13 +245,13 @@ const Banner = () => {
               </div>
               <div className="text-[13px] leading-snug">
                 <p className="text-[#eef4ff] font-semibold">
-                  120+ web builds &amp; systems shipped
+                  <CountUpNumber value="120+" duration={1300} /> web builds &amp; systems shipped
                 </p>
                 <p className="text-[#eef4ff]/60">
                   NexDevly Agency • Design • Develop • Grow
                 </p>
               </div>
-              <SparkleIcon className="hidden sm:block w-7 h-7 text-[#03AEF9]/[0.5] ml-auto" />
+              <SparkleIcon gradient className="hidden sm:block w-7 h-7 opacity-85 ml-auto" />
             </div>
           </div>
 
@@ -337,7 +355,11 @@ const Banner = () => {
                 {/* Big Number + Compact Superscript + Caption */}
                 <div className="pt-16">
                   <div className="font-sans font-bold text-[58px] tracking-[-0.04em] text-[var(--text-primary)] leading-none flex items-start">
-                    <span>{currentStat.value}</span>
+                    <CountUpNumber
+                      value={currentStat.value}
+                      replayKey={slideIdx}
+                      duration={950}
+                    />
                     <span className="text-[var(--accent)] text-[28px] font-bold leading-none mt-1 ml-0.5">
                       {currentStat.suffix}
                     </span>
@@ -352,7 +374,7 @@ const Banner = () => {
             {/* Bottom Dual-Bezel Trusted Platforms Marquee Card */}
             <Link
               to="/services"
-              className="block rounded-[28px] p-[9px] border border-white/[0.11] hover:border-[var(--accent)]/60 bg-white/[0.02] backdrop-blur-md transition-colors group"
+              className="block rounded-[28px] p-[9px] border border-white/[0.11] hover:border-[#03AEF9]/60 bg-white/[0.02] backdrop-blur-md transition-colors group"
             >
               <div
                 className="rounded-[20px] border border-white/[0.08] p-5"
@@ -376,7 +398,7 @@ const Banner = () => {
                       "linear-gradient(to right, transparent, black 16%, black 84%, transparent)",
                   }}
                 >
-                  <div className="marquee-inner items-center gap-6 text-[13px] font-semibold tracking-wide text-[var(--text-primary)]/75">
+                  <div className="marquee-inner items-center gap-6 text-[13px] font-semibold tracking-wide text-[#eef4ff]/75">
                     {[...PLATFORM_LOGOS.slice(0, 4), ...PLATFORM_LOGOS.slice(0, 4)].map(
                       (logo, idx) => (
                         <span
@@ -394,7 +416,7 @@ const Banner = () => {
                   </div>
 
                   <div
-                    className="marquee-inner items-center gap-6 text-[13px] font-semibold tracking-wide text-[var(--text-primary)]/65"
+                    className="marquee-inner items-center gap-6 text-[13px] font-semibold tracking-wide text-[#eef4ff]/65"
                     style={{ animationDirection: "reverse", animationDuration: "24s" }}
                   >
                     {[...PLATFORM_LOGOS.slice(4), ...PLATFORM_LOGOS.slice(4)].map(
@@ -416,7 +438,10 @@ const Banner = () => {
               </div>
             </Link>
 
-            <SparkleIcon className="pointer-events-none hidden lg:block w-11 h-11 text-[var(--accent)]/25 absolute -bottom-2 -right-3" />
+            <SparkleIcon
+              gradient
+              className="pointer-events-none hidden lg:block w-11 h-11 opacity-75 absolute -bottom-2 -right-3"
+            />
           </div>
         </div>
       </div>

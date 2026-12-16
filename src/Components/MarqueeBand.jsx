@@ -17,7 +17,7 @@ const MarqueeBand = () => {
   return (
     <section
       aria-label="Core capabilities marquee"
-      className="relative py-20 sm:py-24 overflow-hidden select-none bg-[#030614]"
+      className="relative py-5 sm:py-7 overflow-hidden select-none bg-[#030614]"
     >
       {/* Seamless NexDevly brand ambient glow that fades to #030614 at both edges */}
       <div
@@ -26,13 +26,13 @@ const MarqueeBand = () => {
           background:
             "radial-gradient(ellipse 56% 72% at 38% 54%, rgba(3, 174, 249, 0.18), transparent 72%), radial-gradient(ellipse 48% 68% at 74% 48%, rgba(173, 3, 253, 0.22), transparent 72%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 26%, black 74%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%)",
           maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 26%, black 74%, transparent 100%)",
+            "linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%)",
         }}
       />
 
-      <div className="relative flex items-center justify-center min-h-[155px] sm:min-h-[190px]">
+      <div className="relative flex items-center justify-center min-h-[108px] sm:min-h-[128px]">
         {/* Back Dark Midnight Serif Italic Ribbon (GPU-composited reverse track) */}
         <div
           className="absolute inset-x-[-8%] z-10 rotate-[2.4deg] py-3 sm:py-4 border-y border-white/[0.1]"
@@ -83,7 +83,7 @@ const MarqueeBand = () => {
                     className="flex items-center gap-7 sm:gap-9 pr-7 sm:pr-9 font-sans font-bold tracking-[-0.025em] text-[28px] sm:text-[34px] lg:text-[40px] leading-none whitespace-nowrap"
                   >
                     <span>{label}</span>
-                    <DiamondSparkle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white shrink-0" />
+                    <DiamondSparkle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#7ee2ff] shrink-0" />
                   </div>
                 ))}
               </div>

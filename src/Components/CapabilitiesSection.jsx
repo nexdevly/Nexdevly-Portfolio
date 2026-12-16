@@ -12,7 +12,7 @@ const CapabilitiesSection = () => {
 
   return (
     <section
-      className="relative py-24 lg:py-32 overflow-hidden"
+      className="relative pt-10 lg:pt-14 pb-24 lg:pb-32 overflow-hidden"
       style={{
         background:
           "linear-gradient(to bottom, #030614 0%, transparent 18%), radial-gradient(circle at 96% 48%, rgba(3, 174, 249, 0.24), transparent 44%), radial-gradient(circle at 8% 82%, rgba(173, 3, 253, 0.2), transparent 40%), #030614",
@@ -20,13 +20,13 @@ const CapabilitiesSection = () => {
     >
       <div className="editorial-container relative z-10">
         {/* Top (02) SERVICES Eyebrow Hairline Bar */}
-        <div className="flex items-center gap-6 mb-14 lg:mb-16">
-          <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-muted)] shrink-0">
+        <div className="flex items-center gap-6 mb-12 lg:mb-14">
+          <div className="text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)] shrink-0">
             <span className="text-[var(--accent)] mr-2">(02)</span>
             SERVICES
           </div>
           <div className="h-[1px] flex-1 bg-white/[0.1]" />
-          <div className="hidden sm:block text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-muted)] shrink-0">
+          <div className="hidden sm:block text-xs font-sans font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] shrink-0">
             FIVE DISCIPLINES — ONE AGENCY
           </div>
         </div>
@@ -61,7 +61,7 @@ const CapabilitiesSection = () => {
             <div className="mt-7 flex flex-col items-start gap-4">
               <Link
                 to="/about"
-                className="group inline-flex items-center gap-3.5 rounded-full p-1.5 pr-6 border border-white/[0.12] bg-white/[0.025] backdrop-blur-md hover:border-[var(--accent)]/60 transition-colors"
+                className="group inline-flex items-center gap-3.5 rounded-full p-1.5 pr-6 border border-white/[0.12] bg-white/[0.025] backdrop-blur-md hover:border-[#03AEF9]/60 transition-colors"
               >
                 <span className="w-9 h-9 rounded-full bg-white/[0.07] border border-white/[0.1] text-[var(--text-primary)] group-hover:bg-[var(--accent)] group-hover:border-[var(--accent)] flex items-center justify-center transition-colors">
                   <FiDownload className="w-3.5 h-3.5" />
@@ -96,7 +96,7 @@ const CapabilitiesSection = () => {
                 >
                   <div className="flex items-center gap-6 sm:gap-10 min-w-0">
                     <span
-                      className={`font-mono text-xs shrink-0 transition-colors ${
+                      className={`font-sans font-semibold text-xs shrink-0 transition-colors ${
                         isOpen
                           ? "text-[var(--accent)]"
                           : "text-[var(--text-muted)] group-hover:text-[var(--accent)]"
@@ -122,7 +122,7 @@ const CapabilitiesSection = () => {
                           key={pill}
                           className={`px-3.5 py-1.5 rounded-full border text-xs font-medium transition-colors ${
                             isOpen
-                              ? "border-[var(--accent)]/40 text-[var(--text-primary)] bg-white/[0.04]"
+                              ? "border-[#03AEF9]/40 text-[var(--text-primary)] bg-white/[0.04]"
                               : "border-white/[0.1] text-[var(--text-muted)] bg-white/[0.015] group-hover:border-white/20 group-hover:text-[var(--text-primary)]"
                           }`}
                         >
@@ -161,7 +161,7 @@ const CapabilitiesSection = () => {
 
                       <Link
                         to="/services"
-                        className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[var(--accent)] hover:text-[var(--accent-hover)] shrink-0"
+                        className="inline-flex items-center gap-2 text-sm font-sans font-semibold tracking-[-0.01em] text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors shrink-0"
                       >
                         <span>View discipline</span>
                         <FiArrowUpRight className="w-4 h-4" />

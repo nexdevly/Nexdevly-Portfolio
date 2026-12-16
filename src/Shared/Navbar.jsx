@@ -3,10 +3,9 @@ import { Link, NavLink } from "react-router-dom";
 import {
   FaFacebookF,
   FaInstagram,
-  FaLinkedin,
   FaWhatsapp,
 } from "react-icons/fa6";
-import { FiChevronDown, FiX } from "react-icons/fi";
+import { FiChevronDown, FiMail, FiX } from "react-icons/fi";
 import { PROFILE } from "../data/portfolioData";
 
 const SERVICES_DROPDOWN = [
@@ -18,7 +17,7 @@ const SERVICES_DROPDOWN = [
 
 const PAGES_DROPDOWN = [
   { label: "Selected Work", to: "/work" },
-  { label: "About & Resume", to: "/about" },
+  { label: "About Agency", to: "/about" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -235,13 +234,11 @@ const Navbar = () => {
                 <FaInstagram className="w-3.5 h-3.5" />
               </a>
               <a
-                href={PROFILE.socials.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="w-10 h-10 rounded-full border border-white/[0.12] bg-white/[0.03] backdrop-blur-md hover:border-[var(--accent)] text-[var(--text-primary)]/[0.85] hover:text-white flex items-center justify-center transition"
+                href={`mailto:${PROFILE.email}`}
+                aria-label="Email NexDevly"
+                className="w-10 h-10 rounded-full border border-white/[0.12] bg-white/[0.03] backdrop-blur-md hover:border-[var(--accent)] text-[#eef4ff]/85 hover:text-white flex items-center justify-center transition"
               >
-                <FaLinkedin className="w-3.5 h-3.5" />
+                <FiMail className="w-3.5 h-3.5" />
               </a>
               <a
                 href={PROFILE.socials.whatsapp}
@@ -333,12 +330,10 @@ const Navbar = () => {
                 Instagram
               </a>
               <a
-                href={PROFILE.socials.linkedin}
-                target="_blank"
-                rel="noreferrer"
+                href={`mailto:${PROFILE.email}`}
                 className="px-4 py-2 rounded-full border border-white/[0.15] text-[#eef4ff] hover:border-[#03AEF9]"
               >
-                LinkedIn
+                Email
               </a>
               <a
                 href={PROFILE.socials.whatsapp}

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowRight, FiPlus } from "react-icons/fi";
+import CountUpNumber from "./CountUpNumber";
 
 const CLIENT_LOGOS = [
   {
@@ -181,12 +182,12 @@ const ClientsSection = () => {
       <div className="editorial-container relative z-10">
         {/* Top (05) CLIENTS Hairline Bar */}
         <div className="flex items-center gap-6 mb-14 lg:mb-16">
-          <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-muted)] shrink-0">
+          <div className="text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)] shrink-0">
             <span className="text-[var(--accent)] mr-2">(05)</span>
             CLIENTS
           </div>
           <div className="h-[1px] flex-1 bg-white/[0.1]" />
-          <div className="hidden sm:block text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-muted)] shrink-0">
+          <div className="hidden sm:block text-xs font-sans font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] shrink-0">
             STARTUPS TO GLOBAL BRANDS
           </div>
         </div>
@@ -214,7 +215,7 @@ const ClientsSection = () => {
           <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3.5">
             <div className="rounded-2xl border border-white/[0.1] bg-[#030E52]/65 px-6 py-4 min-w-[140px]">
               <div className="font-sans font-bold text-2xl sm:text-[26px] text-[#eef4ff] leading-none">
-                120+
+                <CountUpNumber value="120+" duration={1250} />
               </div>
               <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">
                 Brands shaped
@@ -223,7 +224,7 @@ const ClientsSection = () => {
 
             <div className="rounded-2xl border border-white/[0.1] bg-[#030E52]/65 px-6 py-4 min-w-[140px]">
               <div className="font-sans font-bold text-2xl sm:text-[26px] text-[#eef4ff] leading-none">
-                4.9/5
+                <CountUpNumber value="4.9/5" duration={1250} />
               </div>
               <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">
                 Average rating
@@ -256,7 +257,7 @@ const ClientsSection = () => {
               </div>
 
               {/* Bottom Sector + CASE STUDY Reveal Bar (appears cleanly on hover) */}
-              <div className="absolute inset-x-5 bottom-4 z-10 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.14em] opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out">
+              <div className="absolute inset-x-5 bottom-4 z-10 flex items-center justify-between text-[11px] font-sans font-semibold uppercase tracking-[0.12em] opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out">
                 <span className="text-[var(--text-muted)]">{client.sector}</span>
                 <span className="inline-flex items-center gap-1 text-[#03AEF9] font-semibold">
                   <span>CASE STUDY</span>
@@ -301,7 +302,7 @@ const ClientsSection = () => {
                 }px, 0) scale(${orbHovered ? 1 : 0.45})`,
                 opacity: orbHovered ? 1 : 0,
               }}
-              className="pointer-events-none hidden sm:flex absolute top-0 left-0 w-[76px] h-[76px] rounded-full btn-theme-primary text-white text-[10px] font-mono font-bold tracking-[0.14em] items-center justify-center shadow-[0_0_28px_rgba(3,174,249,0.45)] transition-[opacity,transform] duration-150 ease-out z-20"
+              className="pointer-events-none hidden sm:flex absolute top-0 left-0 w-[76px] h-[76px] rounded-full btn-theme-primary text-white text-[11px] font-sans font-bold tracking-[0.12em] items-center justify-center shadow-[0_0_28px_rgba(3,174,249,0.45)] transition-[opacity,transform] duration-150 ease-out z-20"
             >
               SAY HI
             </span>

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import PillButton from "../../Components/PillButton";
+import CountUpNumber from "../../Components/CountUpNumber";
 import ThreeCrimsonBlob from "../../Components/ThreeCrimsonBlob";
 
 const PILLARS = [
@@ -85,7 +86,7 @@ const StatementSection = () => {
   return (
     <section
       ref={containerRef}
-      className="relative py-24 lg:py-36 overflow-hidden border-t hairline"
+      className="relative pt-20 lg:pt-28 pb-10 lg:pb-12 overflow-hidden border-t hairline"
       style={{
         background:
           "linear-gradient(to bottom, transparent 82%, #030614 100%), radial-gradient(circle at 8% 58%, rgba(3, 174, 249, 0.24), transparent 44%), radial-gradient(circle at 95% 60%, rgba(173, 3, 253, 0.24), transparent 40%), #030614",
@@ -94,12 +95,12 @@ const StatementSection = () => {
       <div className="editorial-container relative z-10">
         {/* Top Eyebrow Bar with Long Hairline */}
         <div className="flex items-center gap-6 mb-14 lg:mb-16">
-          <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-muted)] shrink-0">
+          <div className="text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)] shrink-0">
             <span className="text-[var(--accent)] mr-2">(01)</span>
             ABOUT NEXDEVLY
           </div>
           <div className="h-px flex-1 bg-white/[0.1]" />
-          <div className="hidden sm:block text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-muted)] shrink-0">
+          <div className="hidden sm:block text-xs font-sans font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] shrink-0">
             NEXDEVLY AGENCY — DESIGN • DEVELOP • GROW
           </div>
         </div>
@@ -148,7 +149,7 @@ const StatementSection = () => {
           <div className="lg:col-span-6 flex justify-center lg:justify-start">
             <div className="relative w-full max-w-[540px] xl:max-w-[560px]">
               {/* Rotating Circular Badge Top-Right */}
-              <div className="absolute -top-5 right-6 sm:right-10 z-20 w-[100px] h-[100px] rounded-full bg-[#080d1d]/95 border border-white/15 backdrop-blur-md flex items-center justify-center shadow-2xl">
+              <div className="absolute -top-5 right-6 sm:right-10 z-20 w-[100px] h-[100px] rounded-full bg-[#030E52]/95 border border-white/[0.15] backdrop-blur-md flex items-center justify-center shadow-2xl">
                 <svg
                   viewBox="0 0 100 100"
                   className="absolute inset-0 w-full h-full animate-orbit"
@@ -218,11 +219,11 @@ const StatementSection = () => {
 
                 {/* Bottom-Left AGENCY FOUNDED 2022 */}
                 <div className="absolute bottom-6 left-7 z-10 pointer-events-none">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                  <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
                     AGENCY FOUNDED
                   </p>
                   <div className="font-sans font-bold text-4xl sm:text-5xl text-[var(--accent)] leading-none mt-1">
-                    2022
+                    <CountUpNumber value="2022" duration={1200} />
                   </div>
                 </div>
               </div>
@@ -230,7 +231,7 @@ const StatementSection = () => {
               {/* Bottom-Right Overlapping Currently Crafting Glass Badge */}
               <div className="rounded-[20px] p-[6px] border border-white/[0.11] bg-white/[0.02] backdrop-blur-md absolute -bottom-3 -right-2 sm:-right-3 z-20">
                 <div className="noir-card !rounded-[14px] !outline-none px-4 py-3">
-                  <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                  <div className="flex items-center gap-2 text-[10px] font-sans font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     <span>CURRENTLY CRAFTING</span>
                   </div>
@@ -259,7 +260,7 @@ const StatementSection = () => {
                   className="group py-6 sm:py-7 border-b hairline flex items-center justify-between gap-6 transition-colors"
                 >
                   <div className="flex items-start gap-6">
-                    <span className="font-mono text-xs text-[var(--accent)] pt-1.5">
+                    <span className="font-sans font-semibold text-xs text-[var(--accent)] pt-1.5">
                       {item.id}
                     </span>
                     <div>
@@ -282,7 +283,7 @@ const StatementSection = () => {
         </div>
 
         {/* Bottom 3 Oversized Stats + CTA Row */}
-        <div className="mt-20 pt-12 border-t hairline">
+        <div className="mt-16 pt-12 border-t hairline">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-0 lg:divide-x lg:divide-white/[0.08]">
             {STATEMENT_METRICS.map((item, idx) => (
               <div
@@ -290,7 +291,11 @@ const StatementSection = () => {
                 className={idx > 0 ? "lg:pl-12" : "lg:pr-12"}
               >
                 <div className="font-sans font-bold tracking-[-0.04em] leading-none text-[clamp(3rem,5vw,4.5rem)] text-[var(--text-primary)] flex items-start min-h-[1em]">
-                  <span className="leading-none">{item.value}</span>
+                  <CountUpNumber
+                    value={item.value}
+                    duration={1250}
+                    className="leading-none"
+                  />
                   <span className="text-[var(--accent)] text-xl sm:text-2xl font-bold leading-none mt-1.5 ml-1">
                     {item.suffix}
                   </span>

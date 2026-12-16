@@ -1,4 +1,3 @@
-/* eslint-disable react/no-unescaped-entities */
 import { FaServicestack } from "react-icons/fa";
 import "./Card.css";
 const Card = () => {
@@ -27,9 +26,8 @@ const Card = () => {
                 </div>
                 <div className=" justify-content-center ">
                   <p>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit Non
-                    neque voluptate esse in nobis eius commodi mollitia
-                    voluptatem Helllo I'm Ahmed Raza
+                    Senior web architecture, responsive CMS builds, and high-impact
+                    digital experiences crafted by NexDevly Agency.
                   </p>
                 </div>
                 <div className="d-flex justify-content-center">

@@ -18,7 +18,7 @@ const CtaSection = () => {
       <div className="editorial-container relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-12">
         {/* Left Display Invitation */}
         <div className="max-w-3xl">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-muted)] mb-5">
+          <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)] mb-5">
             HAVE A PROJECT IN MIND?
           </p>
 

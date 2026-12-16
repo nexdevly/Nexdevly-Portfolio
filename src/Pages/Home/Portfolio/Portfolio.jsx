@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FiArrowRight } from "react-icons/fi";
 import ProjectModal from "../../../Components/ProjectModal";
+import CountUpNumber from "../../../Components/CountUpNumber";
 import { PROJECTS } from "../../../data/portfolioData";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -141,7 +142,7 @@ const ShowcaseProjectCard = ({ project, index, total, onSelect }) => {
       <div className="relative z-30 h-full p-6 sm:p-10 flex flex-col justify-between">
         {/* Top Row: Counter + Tech Chips & Gradient Year Pill */}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <span className="font-mono text-xs tracking-[0.16em] text-[#eef4ff]/90">
+          <span className="font-sans font-semibold text-xs tracking-[0.14em] text-[#eef4ff]/90">
             {countLabel}
           </span>
 
@@ -163,7 +164,7 @@ const ShowcaseProjectCard = ({ project, index, total, onSelect }) => {
         {/* Bottom Row: Client + Huge Editorial Title (Left) & Dual Metric Boxes (Right) */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div>
-            <div className="flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.18em] text-[#eef4ff]/80 mb-3">
+            <div className="flex items-center gap-3 text-[11px] font-sans font-semibold uppercase tracking-[0.16em] text-[#eef4ff]/80 mb-3">
               <span className="w-5 h-[1px] bg-[#03AEF9]" />
               <span>{project.client}</span>
             </div>
@@ -186,7 +187,7 @@ const ShowcaseProjectCard = ({ project, index, total, onSelect }) => {
                 className="rounded-2xl border border-white/[0.14] bg-[#030614]/75 backdrop-blur-md px-5 py-3.5 min-w-[120px] sm:min-w-[138px]"
               >
                 <div className="font-sans font-bold text-2xl sm:text-[26px] tracking-tight text-white leading-none">
-                  {metric.value}
+                  <CountUpNumber value={metric.value} duration={1150} />
                 </div>
                 <p className="mt-1.5 text-[11px] text-[#eef4ff]/65">
                   {metric.label}
@@ -249,12 +250,12 @@ const Portfolio = () => {
       <div className="editorial-container">
         {/* Top (04) SELECTED WORK Hairline Bar */}
         <div className="flex items-center gap-6 mb-14 lg:mb-16">
-          <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-muted)] shrink-0">
+          <div className="text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)] shrink-0">
             <span className="text-[var(--accent)] mr-2">(04)</span>
             SELECTED WORK
           </div>
           <div className="h-[1px] flex-1 bg-white/[0.1]" />
-          <div className="hidden sm:block text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-muted)] shrink-0">
+          <div className="hidden sm:block text-xs font-sans font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] shrink-0">
             2022 — 2026
           </div>
         </div>
@@ -275,8 +276,8 @@ const Portfolio = () => {
               </span>
               <br />
               people.
-              <sup className="font-mono text-sm sm:text-base font-medium text-[var(--accent)] ml-2 align-super">
-                ({totalCount})
+              <sup className="font-sans text-sm sm:text-base font-semibold text-[var(--accent)] ml-2 align-super">
+                (<CountUpNumber value={totalCount} duration={900} />)
               </sup>
             </h2>
           </div>
@@ -288,7 +289,7 @@ const Portfolio = () => {
             </p>
             <Link
               to="/work"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[var(--accent)] hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-sans font-semibold tracking-[-0.01em] text-[var(--accent)] hover:text-white transition-colors"
             >
               <span>Explore full archive</span>
               <FiArrowRight className="w-3.5 h-3.5" />

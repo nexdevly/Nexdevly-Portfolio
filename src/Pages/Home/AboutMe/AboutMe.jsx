@@ -127,36 +127,32 @@ const AboutMe = () => {
                     )}
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => copyValue("phone", PROFILE.phone)}
+                  <a
+                    href={PROFILE.whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
                     className="p-4 rounded-xl bg-white/[0.03] border border-white/10 hover:border-orange/60 text-left transition flex items-center justify-between gap-2"
                   >
                     <div>
                       <p className="font-mono text-[11px] uppercase text-slate-400">
-                        Phone (Click to Copy)
+                        WhatsApp (Instant Chat)
                       </p>
                       <p className="text-sm font-semibold text-white mt-1">
-                        {PROFILE.phone}
+                        Message NexDevly
                       </p>
                     </div>
-                    {copiedField === "phone" ? (
-                      <FiCheck className="text-emerald-400 shrink-0" />
-                    ) : (
-                      <FiCopy className="text-slate-400 shrink-0" />
-                    )}
-                  </button>
+                  </a>
                 </div>
 
                 <div className="flex flex-wrap gap-4 pt-2">
                   <a
-                    href={PROFILE.cvUrl}
+                    href={PROFILE.socials.facebook}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-orange text-white font-semibold text-sm hover:brightness-110 transition"
                   >
                     <FiDownload />
-                    <span>Download CV</span>
+                    <span>Agency Socials</span>
                   </a>
                   <a
                     href={`mailto:${PROFILE.email}`}
@@ -173,14 +169,14 @@ const AboutMe = () => {
                   <div className="relative rounded-xl overflow-hidden aspect-[4/4.5]">
                     <img
                       src={PROFILE.aboutPortraitUrl}
-                      alt={PROFILE.name}
-                      className="w-full h-full object-cover object-top"
+                      alt={PROFILE.company}
+                      className="w-full h-full object-cover object-center"
                     />
                     <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-orange/20 to-transparent animate-scan-beam pointer-events-none" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#06070B] via-transparent to-transparent" />
                     <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono text-slate-200 bg-[#06070B]/80 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/10">
                       <span>@{PROFILE.handle}</span>
-                      <span className="text-orange">B.Sc. in CSE</span>
+                      <span className="text-orange">NexDevly Studio</span>
                     </div>
                   </div>
                 </div>

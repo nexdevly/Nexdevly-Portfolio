@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { FiArrowUpRight } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import CountUpNumber from "../../Components/CountUpNumber";
 import PillButton from "../../Components/PillButton";
 import {
   AGENCY_DELIVERIES,
@@ -17,8 +18,14 @@ const Resume = () => {
         <title>About NexDevly | Design • Develop • Grow</title>
       </Helmet>
 
-      {/* Editorial Bio Hero */}
-      <section className="pt-12 pb-20 lg:pt-16">
+      {/* Editorial Bio Hero (Smoke Visible, Seamless Fade to #030614) */}
+      <section
+        className="pt-12 pb-20 lg:pt-16"
+        style={{
+          background:
+            "linear-gradient(to bottom, transparent 78%, #030614 100%)",
+        }}
+      >
         <div className="editorial-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
@@ -33,8 +40,8 @@ const Resume = () => {
               </p>
 
               <div className="mt-8 flex flex-wrap gap-4">
-                <PillButton href={PROFILE.cvUrl} target="_blank">
-                  Agency &amp; Founder Profile
+                <PillButton to="/work">
+                  Explore Agency Work
                 </PillButton>
                 <PillButton
                   href={PROFILE.whatsappUrl}
@@ -54,21 +61,21 @@ const Resume = () => {
                 >
                   <img
                     src={PROFILE.aboutPortraitUrl}
-                    alt={`${PROFILE.founder} — ${PROFILE.company}`}
-                    className="w-full h-full object-cover object-[center_20%]"
+                    alt={`${PROFILE.company} — ${PROFILE.tagline}`}
+                    className="w-full h-full object-cover object-center"
                   />
                   <div
                     className="absolute inset-0 p-6 flex flex-col justify-end"
                     style={{
                       background:
-                        "linear-gradient(180deg, transparent 50%, rgba(5,7,14,0.94) 100%)",
+                        "linear-gradient(180deg, transparent 50%, rgba(3, 6, 20, 0.94) 100%)",
                     }}
                   >
                     <span className="text-[11px] uppercase tracking-[0.12em] text-[var(--accent)]">
-                      {PROFILE.company} • Founder
+                      {PROFILE.company}
                     </span>
                     <p className="font-sans text-xl font-semibold text-[var(--text-primary)]">
-                      {PROFILE.founder}
+                      {PROFILE.tagline}
                     </p>
                     <p className="text-xs text-[var(--text-muted)]">
                       {PROFILE.location}
@@ -81,12 +88,18 @@ const Resume = () => {
         </div>
       </section>
 
-      {/* Experience */}
-      <section className="py-[var(--space-section)] border-t hairline">
+      {/* Agency Practice Divisions */}
+      <section
+        className="py-[var(--space-section)] border-t hairline"
+        style={{
+          background:
+            "radial-gradient(circle at 92% 40%, rgba(3, 174, 249, 0.2), transparent 44%), radial-gradient(circle at 10% 76%, rgba(173, 3, 253, 0.18), transparent 42%), #030614",
+        }}
+      >
         <div className="editorial-container">
-          <span className="eyebrow-tag mb-4">Track Record</span>
+          <span className="eyebrow-tag mb-4">Agency Divisions</span>
           <h2 className="headline-display text-[clamp(2.2rem,4.4vw,3.8rem)] mb-12">
-            Where we&apos;ve <span className="serif-italic">shipped.</span>
+            What our studio <span className="serif-italic">delivers.</span>
           </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -97,7 +110,7 @@ const Resume = () => {
               >
                 <div className="noir-card !rounded-[20px] !outline-none p-8 flex flex-col justify-between h-full">
                   <div>
-                    <div className="flex items-center justify-between text-xs font-mono text-[var(--accent)] mb-4">
+                    <div className="flex items-center justify-between text-xs font-sans font-semibold text-[var(--accent)] mb-4">
                       <span>{exp.id}</span>
                       <span>{exp.period}</span>
                     </div>
@@ -131,12 +144,18 @@ const Resume = () => {
         </div>
       </section>
 
-      {/* Education */}
-      <section className="py-[var(--space-section)] border-t hairline">
+      {/* Studio Engineering Standards */}
+      <section
+        className="py-[var(--space-section)] border-t hairline"
+        style={{
+          background:
+            "radial-gradient(circle at 14% 48%, rgba(46, 4, 171, 0.24), transparent 44%), radial-gradient(circle at 86% 62%, rgba(3, 174, 249, 0.16), transparent 42%), #030614",
+        }}
+      >
         <div className="editorial-container">
-          <span className="eyebrow-tag mb-4">Education</span>
+          <span className="eyebrow-tag mb-4">Studio Standards</span>
           <h2 className="headline-display text-[clamp(2.2rem,4.4vw,3.8rem)] mb-12">
-            Academic <span className="serif-italic">foundation.</span>
+            Engineering <span className="serif-italic">principles.</span>
           </h2>
 
           <div className="border-t hairline">
@@ -145,13 +164,13 @@ const Resume = () => {
                 key={edu.id}
                 className="py-7 border-b hairline grid grid-cols-1 lg:grid-cols-12 gap-4 items-center"
               >
-                <div className="lg:col-span-1 font-mono text-xs text-[var(--accent)]">
+                <div className="lg:col-span-1 font-sans font-semibold text-xs text-[var(--accent)]">
                   {edu.id}
                 </div>
                 <div className="lg:col-span-5 font-sans text-xl font-semibold text-[var(--text-primary)]">
                   {edu.degree}
                 </div>
-                <div className="lg:col-span-3 text-sm text-[var(--text-primary)]/85">
+                <div className="lg:col-span-3 text-sm text-[#eef4ff]/85">
                   {edu.institution}
                 </div>
                 <div className="lg:col-span-3 text-sm text-[var(--text-muted)] lg:text-right">
@@ -164,7 +183,13 @@ const Resume = () => {
       </section>
 
       {/* Tech Stack + Recent Agency Activity */}
-      <section className="py-[var(--space-section)] border-t hairline">
+      <section
+        className="py-[var(--space-section)] border-t hairline"
+        style={{
+          background:
+            "radial-gradient(circle at 84% 32%, rgba(173, 3, 253, 0.18), transparent 44%), radial-gradient(circle at 16% 74%, rgba(3, 174, 249, 0.18), transparent 44%), #030614",
+        }}
+      >
         <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5">
             <span className="eyebrow-tag mb-4">Capabilities</span>
@@ -188,7 +213,8 @@ const Resume = () => {
               <div>
                 <span className="eyebrow-tag mb-3">Delivery Pulse</span>
                 <h2 className="headline-display text-4xl">
-                  120+ launches &amp; <span className="serif-italic">active.</span>
+                  <CountUpNumber value="120+" duration={1250} /> launches &amp;{" "}
+                  <span className="serif-italic">active.</span>
                 </h2>
               </div>
               <Link
@@ -205,7 +231,7 @@ const Resume = () => {
                 <Link
                   key={item.name}
                   to="/contact"
-                  className="rounded-[24px] p-[7px] border border-white/[0.11] bg-white/[0.02] backdrop-blur-md hover:border-[var(--accent)]/60 transition-colors group"
+                  className="rounded-[24px] p-[7px] border border-white/[0.11] bg-white/[0.02] backdrop-blur-md hover:border-[#03AEF9]/60 transition-colors group"
                 >
                   <div className="noir-card !rounded-[17px] !outline-none p-5 flex items-center justify-between gap-3">
                     <div className="min-w-0">

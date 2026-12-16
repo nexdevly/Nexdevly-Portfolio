@@ -4,6 +4,8 @@ import { FiArrowUp } from "react-icons/fi";
 import PillButton from "../Components/PillButton";
 import { PROFILE } from "../data/portfolioData";
 
+const BRAND_LETTERS = Array.from("NexDevly");
+
 const formatDhakaTime = () => {
   try {
     return new Intl.DateTimeFormat("en-GB", {
@@ -58,7 +60,7 @@ const Footer = () => {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
               Sitemap
             </p>
-            <ul className="space-y-2.5 text-base sm:text-[17px] text-[var(--text-primary)]/90">
+            <ul className="space-y-2.5 text-base sm:text-[17px] text-[#eef4ff]/90">
               <li>
                 <Link to="/" className="hover:text-[var(--accent)] transition">
                   Home
@@ -91,7 +93,7 @@ const Footer = () => {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
               Socials
             </p>
-            <ul className="space-y-2.5 text-base sm:text-[17px] text-[var(--text-primary)]/90">
+            <ul className="space-y-2.5 text-base sm:text-[17px] text-[#eef4ff]/90">
               <li>
                 <a
                   href={PROFILE.socials.facebook}
@@ -124,12 +126,10 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href={PROFILE.socials.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
+                  href={`mailto:${PROFILE.email}`}
                   className="hover:text-[var(--accent)] transition"
                 >
-                  LinkedIn
+                  Email Agency
                 </a>
               </li>
             </ul>
@@ -139,7 +139,7 @@ const Footer = () => {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
               Location
             </p>
-            <p className="text-base sm:text-[17px] text-[var(--text-primary)]/90 leading-relaxed">
+            <p className="text-base sm:text-[17px] text-[#eef4ff]/90 leading-relaxed">
               {PROFILE.company}
               <br />
               Dhaka, Bangladesh
@@ -166,23 +166,33 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Monumental Wordmark */}
-        <div className="py-12 text-center select-none flex flex-col items-center justify-center">
+        {/* Monumental Wordmark (Per-Letter Hover Zoom) */}
+        <div className="py-12 text-center select-none flex flex-col items-center justify-center overflow-visible">
           <div className="flex items-start justify-center">
-            <span
-              className="font-display font-bold tracking-[-0.04em] leading-[0.88] text-[clamp(3.8rem,15vw,12rem)] bg-clip-text text-transparent"
-              style={{
-                backgroundImage:
-                  "linear-gradient(135deg, #eef4ff 0%, #03AEF9 36%, #2E04AB 70%, #AD03FD 100%)",
-              }}
+            <div
+              aria-label="NexDevly"
+              className="inline-flex items-baseline font-display font-bold tracking-[-0.04em] leading-[1.02] text-[clamp(3.8rem,15vw,12rem)]"
             >
-              NexDevly
-            </span>
-            <span className="font-sans font-semibold text-[clamp(1.25rem,3.5vw,2.75rem)] text-[var(--accent)] ml-1 mt-2">
+              {BRAND_LETTERS.map((char, idx) => (
+                <span
+                  key={`${char}-${idx}`}
+                  className="inline-block origin-bottom bg-clip-text text-transparent transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.22] hover:-translate-y-2.5 cursor-default will-change-transform"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(135deg, #eef4ff 0%, #03AEF9 36%, #2E04AB 70%, #AD03FD 100%)",
+                    backgroundSize: "800% 100%",
+                    backgroundPosition: `${(idx / (BRAND_LETTERS.length - 1)) * 100}% 50%`,
+                  }}
+                >
+                  {char}
+                </span>
+              ))}
+            </div>
+            <span className="inline-block origin-bottom font-sans font-semibold text-[clamp(1.25rem,3.5vw,2.75rem)] text-[var(--accent)] ml-1 mt-2 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.22] hover:-translate-y-2 cursor-default">
               ®
             </span>
           </div>
-          <p className="mt-3 font-mono text-xs sm:text-sm uppercase tracking-[0.26em] text-[var(--text-muted)]">
+          <p className="mt-3 font-sans font-semibold text-xs sm:text-sm uppercase tracking-[0.24em] text-[var(--text-muted)]">
             {PROFILE.tagline}
           </p>
         </div>

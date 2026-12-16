@@ -96,7 +96,7 @@ const ProcessSection = () => {
           >
             {/* First Column Inside Track: (03) PROCESS Intro (scrolls out smoothly with cards) */}
             <div className="w-[300px] sm:w-[360px] lg:w-[410px] shrink-0 flex flex-col justify-center py-4">
-              <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-muted)] mb-5">
+              <div className="text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)] mb-5">
                 <span className="text-[var(--accent)] mr-2">(03)</span>
                 PROCESS
               </div>
@@ -120,7 +120,7 @@ const ProcessSection = () => {
                 fast check-ins and zero surprises.
               </p>
 
-              <div className="mt-8 flex items-center gap-3.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              <div className="mt-8 flex items-center gap-3.5 text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
                 <span className="w-7 h-[1px] bg-[#03AEF9]/80" />
                 <span>SCROLL TO EXPLORE</span>
               </div>
@@ -198,7 +198,7 @@ const ProcessSection = () => {
       {/* Bottom 01 / 05 Step Progress Footer (Pinned at Section Bottom) */}
       <div className="editorial-container mt-12 lg:mt-14">
         <div className="flex items-center gap-5">
-          <div className="font-mono text-xs tracking-[0.14em] shrink-0">
+          <div className="font-sans font-semibold text-xs tracking-[0.12em] shrink-0">
             <span className="text-[var(--text-primary)] font-semibold">
               {currentStep}
             </span>

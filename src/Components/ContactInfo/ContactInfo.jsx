@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FiCheck, FiCopy, FiMail, FiMapPin, FiPhone, FiSend } from "react-icons/fi";
+import { FiCheck, FiCopy, FiMail, FiMapPin, FiMessageCircle, FiSend } from "react-icons/fi";
 import SectionTitle from "../SectionTitle/SectionTitle";
 import { PROFILE } from "../../data/portfolioData";
 import { handleCardSpotlight } from "../../utils/spotlight";
@@ -43,25 +43,21 @@ const ContactInfo = () => {
 
         {/* Quick Contact Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
-          <button
-            type="button"
-            onClick={() => copyText("phone", PROFILE.phone)}
+          <a
+            href={PROFILE.whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
             onMouseMove={handleCardSpotlight}
             className="optic-card rounded-2xl p-6 text-left flex items-start justify-between gap-3"
           >
             <div>
               <span className="w-11 h-11 rounded-xl bg-orange/15 border border-orange/30 text-orange flex items-center justify-center mb-4">
-                <FiPhone className="w-5 h-5" />
+                <FiMessageCircle className="w-5 h-5" />
               </span>
-              <h3 className="font-display font-bold text-lg text-white">Phone</h3>
-              <p className="mt-1 text-sm text-slate-300">{PROFILE.phone}</p>
+              <h3 className="font-display font-bold text-lg text-white">WhatsApp</h3>
+              <p className="mt-1 text-sm text-slate-300">Instant Agency Chat</p>
             </div>
-            {copied === "phone" ? (
-              <FiCheck className="text-emerald-400 mt-1" />
-            ) : (
-              <FiCopy className="text-slate-400 mt-1" />
-            )}
-          </button>
+          </a>
 
           <button
             type="button"
@@ -114,10 +110,10 @@ const ContactInfo = () => {
                 GEO // DHAKA, BANGLADESH
               </span>
               <h3 className="font-display text-2xl font-bold text-white mt-2">
-                {PROFILE.company} &amp; Freelance Collaborations
+                {PROFILE.company} Studio
               </h3>
               <p className="mt-3 text-sm text-slate-300 leading-relaxed">
-                Ask me about Wix Studio, Wix Velo custom logic, Wix Harmony,
+                Ask our studio about Wix Studio, Wix Velo custom logic, Wix Harmony,
                 AI-powered web workflows, or custom React/Next.js front-ends.
               </p>
             </div>
@@ -145,7 +141,7 @@ const ContactInfo = () => {
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, name: e.target.value }))
                     }
-                    placeholder="Md. Rakibul Hasan"
+                    placeholder="Your Name / Brand"
                     className="w-full px-4 py-3 rounded-xl bg-[#070A12] border border-white/15 focus:border-orange focus:outline-none text-sm text-white placeholder:text-slate-500"
                   />
                 </label>

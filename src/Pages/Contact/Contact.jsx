@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { FiArrowUpRight, FiCheck, FiCopy, FiMail, FiMapPin, FiPhone } from "react-icons/fi";
+import { FiArrowUpRight, FiCheck, FiCopy, FiMail, FiMapPin, FiMessageCircle } from "react-icons/fi";
 import FaqAccordion from "../../Components/FaqAccordion";
+import CountUpNumber from "../../Components/CountUpNumber";
 import PillButton from "../../Components/PillButton";
 import { PROFILE } from "../../data/portfolioData";
 
@@ -67,8 +68,14 @@ const Contact = () => {
         <title>Contact | {PROFILE.company}</title>
       </Helmet>
 
-      {/* Hero + 4 Top Contact Cards */}
-      <section className="pt-12 pb-16 lg:pt-16">
+      {/* Hero + 4 Top Contact Cards (Smoke Visible, Seamless Fade to #030614) */}
+      <section
+        className="pt-12 pb-16 lg:pt-16"
+        style={{
+          background:
+            "linear-gradient(to bottom, transparent 78%, #030614 100%)",
+        }}
+      >
         <div className="editorial-container">
           <span className="eyebrow-tag mb-5">Start a Project</span>
           <h1 className="headline-display text-[clamp(3rem,7vw,6.4rem)] max-w-4xl">
@@ -84,7 +91,7 @@ const Contact = () => {
             <button
               type="button"
               onClick={() => copyValue("email", PROFILE.email)}
-              className="rounded-[26px] p-[8px] border border-white/[0.11] bg-white/[0.02] backdrop-blur-md hover:border-[var(--accent)]/60 text-left transition-colors"
+              className="rounded-[26px] p-[8px] border border-white/[0.11] bg-white/[0.02] backdrop-blur-md hover:border-[#03AEF9]/60 text-left transition-colors"
             >
               <div className="noir-card !rounded-[18px] !outline-none p-5 flex flex-col justify-between gap-4 h-full">
                 <div className="flex items-center justify-between w-full">
@@ -106,44 +113,44 @@ const Contact = () => {
               href={PROFILE.whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="rounded-[26px] p-[8px] border border-white/[0.11] bg-white/[0.02] backdrop-blur-md hover:border-[var(--accent)]/60 text-left transition-colors"
+              className="rounded-[26px] p-[8px] border border-white/[0.11] bg-white/[0.02] backdrop-blur-md hover:border-[#03AEF9]/60 text-left transition-colors"
             >
               <div className="noir-card !rounded-[18px] !outline-none p-5 flex flex-col justify-between gap-4 h-full">
                 <div className="flex items-center justify-between w-full">
-                  <FiPhone className="w-5 h-5 text-[var(--accent)]" />
+                  <FiMessageCircle className="w-5 h-5 text-[var(--accent)]" />
                   <span className="text-[11px] font-mono text-[var(--accent)] inline-flex items-center gap-1">
-                    <span>WhatsApp</span>
+                    <span>Open Chat</span>
                     <FiArrowUpRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-[var(--text-primary)]">
-                    {PROFILE.phone}
+                    WhatsApp Chat
                   </p>
                   <p className="text-xs text-[var(--text-muted)] mt-1">
-                    Instant WhatsApp chat
+                    Instant agency chat
                   </p>
                 </div>
               </div>
             </a>
 
             <a
-              href={PROFILE.socials.linkedin}
+              href={PROFILE.socials.facebook}
               target="_blank"
               rel="noreferrer"
-              className="rounded-[26px] p-[8px] border border-white/[0.11] bg-white/[0.02] backdrop-blur-md hover:border-[var(--accent)]/60 text-left transition-colors"
+              className="rounded-[26px] p-[8px] border border-white/[0.11] bg-white/[0.02] backdrop-blur-md hover:border-[#03AEF9]/60 text-left transition-colors"
             >
               <div className="noir-card !rounded-[18px] !outline-none p-5 flex flex-col justify-between gap-4 h-full">
                 <div className="flex items-center justify-between w-full">
-                  <span className="text-xs font-mono text-[var(--accent)]">IN</span>
+                  <span className="text-xs font-sans font-bold text-[var(--accent)]">FB</span>
                   <FiArrowUpRight className="w-4 h-4 text-[var(--text-muted)]" />
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-[var(--text-primary)]">
-                    Chat on LinkedIn
+                    NexDevly on Facebook
                   </p>
                   <p className="text-xs text-[var(--text-muted)] mt-1">
-                    Quick agency &amp; project DM
+                    @nexdevlyagency
                   </p>
                 </div>
               </div>
@@ -169,15 +176,21 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Main Brief Form + Founder Sidebar */}
-      <section className="py-12 lg:py-20 border-t hairline">
+      {/* Main Brief Form + Agency Studio Sidebar */}
+      <section
+        className="py-12 lg:py-20 border-t hairline"
+        style={{
+          background:
+            "radial-gradient(circle at 14% 38%, rgba(173, 3, 253, 0.2), transparent 44%), radial-gradient(circle at 86% 68%, rgba(3, 174, 249, 0.18), transparent 44%), #030614",
+        }}
+      >
         <div className="editorial-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left Interactive Project Brief */}
             <div className="lg:col-span-7">
               <span className="eyebrow-tag mb-4">Project Brief</span>
               <h2 className="headline-display text-[clamp(2.2rem,4.5vw,3.8rem)] mb-8">
-                Tell me about your <span className="serif-italic">project.</span>
+                Tell us about your <span className="serif-italic">project.</span>
               </h2>
 
               <form onSubmit={handleSubmit} className="space-y-8">
@@ -195,8 +208,8 @@ const Contact = () => {
                           onClick={() => toggleInterest(item)}
                           className={`px-4 py-2 rounded-full text-xs border transition ${
                             active
-                              ? "bg-[var(--accent)] border-[var(--accent)] text-white font-semibold"
-                              : "bg-white/[0.02] border-white/10 text-[var(--text-muted)] hover:border-[var(--accent)]"
+                              ? "btn-theme-primary border-transparent text-white font-semibold"
+                              : "bg-white/[0.02] border-white/10 text-[var(--text-muted)] hover:border-[#03AEF9]"
                           }`}
                         >
                           {item}
@@ -218,8 +231,8 @@ const Contact = () => {
                         onClick={() => setBudget(b)}
                         className={`px-4 py-2 rounded-full text-xs border transition ${
                           budget === b
-                            ? "bg-[var(--accent)] border-[var(--accent)] text-white font-semibold"
-                            : "bg-white/[0.02] border-white/10 text-[var(--text-muted)] hover:border-[var(--accent)]"
+                            ? "btn-theme-primary border-transparent text-white font-semibold"
+                            : "bg-white/[0.02] border-white/10 text-[var(--text-muted)] hover:border-[#03AEF9]"
                         }`}
                       >
                         {b}
@@ -240,8 +253,8 @@ const Contact = () => {
                         onClick={() => setTimeline(t)}
                         className={`px-4 py-2 rounded-full text-xs border transition ${
                           timeline === t
-                            ? "bg-[var(--accent)] border-[var(--accent)] text-white font-semibold"
-                            : "bg-white/[0.02] border-white/10 text-[var(--text-muted)] hover:border-[var(--accent)]"
+                            ? "btn-theme-primary border-transparent text-white font-semibold"
+                            : "bg-white/[0.02] border-white/10 text-[var(--text-muted)] hover:border-[#03AEF9]"
                         }`}
                       >
                         {t}
@@ -277,7 +290,7 @@ const Contact = () => {
 
                 <textarea
                   rows="4"
-                  placeholder="Tell me about the website, CMS, or features you want to build *"
+                  placeholder="Tell our team about the website, CMS, or features you want to build *"
                   value={form.brief}
                   onChange={(e) => setForm({ ...form, brief: e.target.value })}
                   className="w-full px-5 py-3.5 rounded-2xl bg-white/[0.02] border border-white/10 focus:border-[var(--accent)] focus:outline-none text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
@@ -290,32 +303,32 @@ const Contact = () => {
                     onChange={(e) => setAgreed(e.target.checked)}
                     className="checkbox checkbox-xs border-white/30 checked:bg-[var(--accent)]"
                   />
-                  <span>I&apos;m happy to be contacted directly by {PROFILE.name}.</span>
+                  <span>I&apos;m happy to be contacted directly by {PROFILE.company}.</span>
                 </label>
 
                 {notice && (
-                  <p className="text-xs font-mono text-[var(--accent)]">{notice}</p>
+                  <p className="text-xs font-sans font-medium text-[var(--accent)]">{notice}</p>
                 )}
 
                 <PillButton type="submit">Send brief</PillButton>
               </form>
             </div>
 
-            {/* Right Founder & Studio Card */}
+            {/* Right Agency Studio Card */}
             <div className="lg:col-span-5 space-y-5">
               <div className="rounded-[28px] p-[9px] border border-white/[0.11] bg-white/[0.02] backdrop-blur-md">
                 <div className="noir-card !rounded-[20px] !outline-none p-6 space-y-5">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-full overflow-hidden border border-[var(--accent)]/60 shrink-0">
+                    <div className="w-14 h-14 rounded-full overflow-hidden border border-[#03AEF9]/60 shrink-0">
                       <img
                         src={PROFILE.heroPortraitUrl}
-                        alt={PROFILE.name}
-                        className="w-full h-full object-cover object-[center_20%]"
+                        alt={PROFILE.company}
+                        className="w-full h-full object-cover object-center"
                       />
                     </div>
                     <div>
                       <h3 className="font-display font-semibold text-base text-[var(--text-primary)]">
-                        {PROFILE.name}
+                        {PROFILE.company}
                       </h3>
                       <p className="text-xs text-[var(--text-muted)]">
                         {PROFILE.roleBadge}
@@ -324,14 +337,15 @@ const Contact = () => {
                   </div>
 
                   <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                    &ldquo;Every brief is reviewed personally—no auto-responders. I&apos;ll
-                    recommend the cleanest platform and path for your goals.&rdquo;
+                    &ldquo;Every brief is reviewed directly by our senior studio
+                    team—no auto-responders. We&apos;ll recommend the cleanest
+                    platform and path for your goals.&rdquo;
                   </p>
 
                   <div className="grid grid-cols-2 gap-4 pt-4 border-t hairline">
                     <div>
                       <div className="font-sans text-2xl font-light text-[var(--text-primary)]">
-                        &lt; 24h
+                        <CountUpNumber value="< 24h" duration={1050} />
                       </div>
                       <p className="text-[11px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
                         Response Time
@@ -339,7 +353,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <div className="font-sans text-2xl font-light text-[var(--text-primary)]">
-                        100%
+                        <CountUpNumber value="100%" duration={1200} />
                       </div>
                       <p className="text-[11px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
                         Custom Craft
@@ -354,7 +368,6 @@ const Contact = () => {
                 <div className="noir-card !rounded-[20px] !outline-none p-5 divide-y divide-white/[0.08] text-xs">
                   {[
                     { key: "mail", label: "Direct Email", val: PROFILE.email },
-                    { key: "wa", label: "WhatsApp", val: PROFILE.phone },
                     { key: "fb", label: "Facebook", val: "nexdevlyagency" },
                     { key: "ig", label: "Instagram", val: "@nexdevly" },
                   ].map((row) => (

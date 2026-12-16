@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FiCheck } from "react-icons/fi";
 import PillButton from "../../Components/PillButton";
+import CountUpNumber from "../../Components/CountUpNumber";
 import FaqAccordion from "../../Components/FaqAccordion";
 import {
   COUNTERS,
@@ -59,8 +60,14 @@ const ServicePage = () => {
         <title>Services | {PROFILE.company}</title>
       </Helmet>
 
-      {/* Hero */}
-      <section className="pt-12 pb-20 lg:pt-16 lg:pb-28">
+      {/* Hero (Smoke Visible, Seamless Fade to #030614) */}
+      <section
+        className="pt-12 pb-20 lg:pt-16 lg:pb-28"
+        style={{
+          background:
+            "linear-gradient(to bottom, transparent 78%, #030614 100%)",
+        }}
+      >
         <div className="editorial-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
@@ -89,14 +96,15 @@ const ServicePage = () => {
                 >
                   <img
                     src={PROFILE.aboutPortraitUrl}
-                    alt={`${PROFILE.founder} — ${PROFILE.company}`}
-                    className="w-full h-full object-cover object-[center_20%]"
+                    alt={`${PROFILE.company} — ${PROFILE.tagline}`}
+                    className="w-full h-full object-cover object-center"
                   />
                 </div>
                 <div className="rounded-[24px] p-[7px] border border-white/[0.11] bg-white/[0.02] backdrop-blur-md -rotate-3 absolute -bottom-4 -left-4">
                   <div className="noir-card !rounded-[17px] !outline-none px-5 py-3.5">
                     <div className="font-sans font-bold text-3xl text-[var(--text-primary)] leading-none">
-                      6<span className="text-[var(--accent)] text-lg align-top">+</span>
+                      <CountUpNumber value="6" duration={1000} />
+                      <span className="text-[var(--accent)] text-lg align-top">+</span>
                     </div>
                     <p className="mt-1 text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
                       CMS Ecosystems
@@ -112,7 +120,7 @@ const ServicePage = () => {
             {COUNTERS.map((c) => (
               <div key={c.label}>
                 <div className="font-sans font-light text-4xl sm:text-5xl text-[var(--text-primary)]">
-                  {c.value}
+                  <CountUpNumber value={c.value} duration={1200} />
                 </div>
                 <p className="mt-1 text-xs uppercase tracking-[0.12em] text-[var(--text-muted)]">
                   {c.label}
@@ -124,7 +132,13 @@ const ServicePage = () => {
       </section>
 
       {/* 6-Card Services Grid */}
-      <section className="py-[var(--space-section)]">
+      <section
+        className="py-[var(--space-section)] border-t hairline"
+        style={{
+          background:
+            "radial-gradient(circle at 92% 38%, rgba(3, 174, 249, 0.22), transparent 44%), radial-gradient(circle at 8% 78%, rgba(173, 3, 253, 0.18), transparent 42%), #030614",
+        }}
+      >
         <div className="editorial-container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
@@ -143,11 +157,11 @@ const ServicePage = () => {
             {SERVICES_GRID.map((srv) => (
               <div
                 key={srv.id}
-                className="rounded-[28px] p-[9px] border border-white/[0.11] bg-white/[0.02] backdrop-blur-md hover:border-[var(--accent)]/60 transition-colors"
+                className="rounded-[28px] p-[9px] border border-white/[0.11] bg-white/[0.02] backdrop-blur-md hover:border-[#03AEF9]/60 transition-colors"
               >
                 <div className="noir-card !rounded-[20px] !outline-none p-8 flex flex-col justify-between h-full">
                   <div>
-                    <span className="font-mono text-xs text-[var(--accent)]">
+                    <span className="font-sans font-semibold text-xs text-[var(--accent)]">
                       {srv.id}
                     </span>
                     <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
@@ -162,7 +176,7 @@ const ServicePage = () => {
                     {srv.deliverables.map((d) => (
                       <span
                         key={d}
-                        className="px-3 py-1 rounded-full bg-white/[0.04] border hairline text-[11px] text-[var(--text-primary)]/85"
+                        className="px-3 py-1 rounded-full bg-white/[0.04] border hairline text-[11px] text-[#eef4ff]/85"
                       >
                         {d}
                       </span>
@@ -179,6 +193,10 @@ const ServicePage = () => {
       <section
         ref={pinSectionRef}
         className="py-20 lg:py-28 overflow-hidden border-y hairline"
+        style={{
+          background:
+            "radial-gradient(circle at 84% 32%, rgba(3, 174, 249, 0.16), transparent 44%), radial-gradient(circle at 14% 72%, rgba(173, 3, 253, 0.14), transparent 44%), #030614",
+        }}
       >
         <div className="editorial-container mb-10">
           <span className="eyebrow-tag mb-4">Delivery Pipeline</span>
@@ -199,7 +217,7 @@ const ServicePage = () => {
               <div className="noir-card !rounded-[20px] !outline-none p-8 flex flex-col justify-between min-h-[240px] h-full">
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <span className="font-mono text-xs text-[var(--accent)]">
+                    <span className="font-sans font-semibold text-xs text-[var(--accent)]">
                       STEP {step.step}
                     </span>
                     <span className="text-xs text-[var(--text-muted)]">
@@ -214,7 +232,13 @@ const ServicePage = () => {
                   </p>
                 </div>
                 <div className="mt-6 h-0.5 w-full bg-white/10 relative overflow-hidden rounded-full">
-                  <div className="h-full w-1/3 bg-[var(--accent)]" />
+                  <div
+                    className="h-full w-1/3"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, #AD03FD 0%, #2E04AB 50%, #03AEF9 100%)",
+                    }}
+                  />
                 </div>
               </div>
             </div>
@@ -223,7 +247,13 @@ const ServicePage = () => {
       </section>
 
       {/* Proof, Not Promises (2x2) */}
-      <section className="py-[var(--space-section)]">
+      <section
+        className="py-[var(--space-section)]"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 20%, rgba(46, 4, 171, 0.22), transparent 46%), radial-gradient(circle at 85% 80%, rgba(3, 174, 249, 0.14), transparent 40%), #030614",
+        }}
+      >
         <div className="editorial-container">
           <div className="flex items-end justify-between gap-4 mb-12">
             <div>
@@ -261,7 +291,7 @@ const ServicePage = () => {
                         {p.title}
                       </h3>
                     </div>
-                    <span className="font-mono text-xs text-[var(--text-muted)]">
+                    <span className="font-sans font-semibold text-xs text-[var(--text-muted)]">
                       {p.year}
                     </span>
                   </div>
@@ -273,12 +303,18 @@ const ServicePage = () => {
       </section>
 
       {/* Methods I Trust (1px Hairline Rows matching Reference) */}
-      <section className="py-[var(--space-section)] border-t hairline">
+      <section
+        className="py-[var(--space-section)] border-t hairline"
+        style={{
+          background:
+            "radial-gradient(circle at 12% 52%, rgba(3, 174, 249, 0.2), transparent 42%), radial-gradient(circle at 90% 48%, rgba(173, 3, 253, 0.18), transparent 42%), #030614",
+        }}
+      >
         <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
             <span className="eyebrow-tag mb-4">Methods</span>
             <h2 className="headline-display text-[clamp(2.4rem,4.6vw,4.2rem)]">
-              Methods I <span className="serif-italic">trust.</span>
+              Methods we <span className="serif-italic">trust.</span>
             </h2>
           </div>
           <div className="lg:col-span-7 border-t hairline">
@@ -300,7 +336,13 @@ const ServicePage = () => {
       </section>
 
       {/* Three Engagement Tiers */}
-      <section className="py-[var(--space-section)]">
+      <section
+        className="py-[var(--space-section)] border-t hairline"
+        style={{
+          background:
+            "radial-gradient(circle at 82% 76%, rgba(3, 174, 249, 0.18), transparent 44%), radial-gradient(circle at 18% 24%, rgba(173, 3, 253, 0.16), transparent 42%), #030614",
+        }}
+      >
         <div className="editorial-container">
           <div className="mb-12">
             <span className="eyebrow-tag mb-4">Collaboration</span>

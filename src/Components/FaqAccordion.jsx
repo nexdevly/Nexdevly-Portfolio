@@ -18,12 +18,12 @@ const FaqAccordion = () => {
       <div className="editorial-container relative z-10">
         {/* Top (06) FAQ Eyebrow Hairline Bar */}
         <div className="flex items-center gap-6 mb-14 lg:mb-16">
-          <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-muted)] shrink-0">
+          <div className="text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)] shrink-0">
             <span className="text-[var(--accent)] mr-2">(06)</span>
             FAQ
           </div>
           <div className="h-[1px] flex-1 bg-white/[0.1]" />
-          <div className="hidden sm:block text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-muted)] shrink-0">
+          <div className="hidden sm:block text-xs font-sans font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] shrink-0">
             COMMON QUESTIONS
           </div>
         </div>
@@ -51,7 +51,7 @@ const FaqAccordion = () => {
 
             <Link
               to="/contact"
-              className="mt-7 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#03AEF9] hover:text-white transition-colors group"
+              className="mt-7 inline-flex items-center gap-2 text-sm font-sans font-semibold tracking-[-0.01em] text-[#03AEF9] hover:text-white transition-colors group"
             >
               <span>Have a specific question?</span>
               <FiArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -88,10 +88,10 @@ const FaqAccordion = () => {
                   >
                     <div className="flex items-baseline gap-4">
                       <span
-                        className={`font-mono text-xs transition-colors ${
+                        className={`font-sans font-semibold text-xs transition-colors ${
                           isOpen
                             ? "text-[#03AEF9]"
-                            : "text-[var(--accent)]/80 group-hover:text-[#03AEF9]"
+                            : "text-[#03AEF9]/80 group-hover:text-[#03AEF9]"
                         }`}
                       >
                         0{idx + 1}
